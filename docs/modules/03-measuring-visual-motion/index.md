@@ -118,6 +118,21 @@ Under a simple brightness-constancy assumption, a pixel keeps roughly the same
 brightness while moving. If the point moves by \((\Delta u,\Delta v)\) between
 two consecutive frames, then:
 
+### What does (I) mean?
+
+In this equation, (I) means **image intensity**: the brightness measured at a
+pixel location and a particular time. For a grayscale image, it is usually one
+number from 0 (black) to 255 (white). It is not the name of an object and it is
+not a separate image.
+
+![The same bright feature keeps approximately the same intensity while moving](images/intensity-flow.svg)
+
+For example, (I(100,50,t)=220) means “the pixel at column 100, row 50 in
+frame (t) has brightness 220.” If that feature moves by
+((\Delta u,\Delta v)=(8,4)), the next frame samples it near
+((108,54)). Brightness constancy says the new sample should still be close to
+220, allowing small changes from noise, lighting, and interpolation.
+
 \[
 I(u, v, t)
 \;\approx\;
