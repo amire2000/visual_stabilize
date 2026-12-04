@@ -206,6 +206,32 @@ Each line has one responsibility:
      values usually mean a better local match, but this value alone does not
      detect moving objects or globally incorrect matches.
 
+   If three corners were detected, the shapes look like this:
+
+   ```text
+   corners / next_points: (3, 1, 2)
+   [ [[120.4,  80.1]],    # point 0: (u, v)
+     [[250.0, 140.7]],    # point 1
+     [[410.2, 220.5]] ]   # point 2
+
+   status: (3, 1)
+   [ [[1]],               # point 0 succeeded
+     [[0]],               # point 1 failed
+     [[1]] ]              # point 2 succeeded
+   ```
+
+   The dimensions have a simple meaning: `N` is the number of features, the
+   middle `1` is OpenCV's one-point container, and `2` stores the two pixel
+   coordinates. `next_points[2, 0]` is therefore the third point's `(u, v)`
+   location. `status[2, 0] == 1` tells us that this third estimate is usable.
+   Flatten only the status array when building a mask:
+
+   ```python
+   good = status.ravel() == 1  # shape (N,), for example [True, False, True]
+   good_old = corners[good]
+   good_new = next_points[good]
+   ```
+
    A typical filtering step is:
 
    ```python
