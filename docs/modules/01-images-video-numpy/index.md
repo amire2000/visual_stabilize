@@ -121,6 +121,8 @@ there are 20 points, `(20, 1, 2)` and `(20, 2)` both contain 40 numbers. No
 coordinates disappear; only the unnecessary middle container dimension is
 removed.
 
+![Reshaping OpenCV point output from N by 1 by 2 to N by 2](images/point-reshape.svg)
+
 `reshape()` can fail if the requested dimensions require a different element
 count. Check the product first:
 
