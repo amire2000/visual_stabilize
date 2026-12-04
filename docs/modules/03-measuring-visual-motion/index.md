@@ -163,6 +163,55 @@ The runnable example at
 `examples/03-measuring-visual-motion/gradient-visualization/README.md`
 regenerates this three-row image from the local real-image assets.
 
+### A minimal Lucas-Kanade program
+
+The full feature demo also includes ORB and forward-backward checks. Start with
+this smaller program to see the basic data flow:
+
+```python
+import cv2
+
+first, second = make_frames()
+
+# 1. Find strong corners in the first frame.
+corners = cv2.goodFeaturesToTrack(
+    first, maxCorners=80, qualityLevel=0.01, minDistance=12
+)
+
+# 2. Search for those same patches in the next frame.
+next_points, status, _ = cv2.calcOpticalFlowPyrLK(
+    first, second, corners, None, winSize=(21, 21), maxLevel=2
+)
+
+# 3. Keep the points for which OpenCV reports a successful track.
+for start, end, found in zip(corners, next_points, status.ravel()):
+    if found:
+        draw_arrow(start, end)
+```
+
+Each line has one responsibility:
+
+1. `goodFeaturesToTrack` returns candidate points as an array of pixel
+   coordinates. It is the Shi–Tomasi detector from this module.
+2. `calcOpticalFlowPyrLK` receives the two grayscale frames and the old points.
+   `winSize` sets the local search window; `maxLevel=2` allows two smaller
+   pyramid levels for larger displacement.
+3. `status` contains one success flag per point. A later production pipeline
+   also checks forward-backward error and a robust camera-motion model.
+4. `draw_arrow` is a placeholder for visualization. The runnable file contains
+   the complete drawing code using `cv2.arrowedLine`.
+
+Run the complete beginner example with:
+
+```bash
+uv run python examples/03-measuring-visual-motion/lucas-kanade-basics/main.py
+```
+
+It writes `outputs/03-measuring-visual-motion/lucas-kanade-basics.png`, where
+orange arrows show displacement and green dots show the tracked endpoints. The
+full instructions are in
+`examples/03-measuring-visual-motion/lucas-kanade-basics/README.md`.
+
 The core assumption is **small motion between frames**. Large jumps can move a
 feature outside the local search region, which is why the method uses image
 pyramids.
@@ -192,6 +241,22 @@ reliable. At coarse resolution, small details disappear; at fine resolution,
 blur, occlusion, and repeated texture still cause errors. The implementation
 chooses a maximum pyramid level and local window, so those parameters trade
 speed, detail, and capture range.
+
+### See it on real UAV footage
+
+This synchronized sequence uses the real RIVeR drone recording. The middle
+panel draws Lucas–Kanade arrows over the frame: longer and warmer arrows mean
+larger image displacement. The right panel tracks a half-size pyramid level,
+where the same physical movement covers fewer pixels and becomes easier for a
+small local search to capture.
+
+<video controls loop muted playsinline style="width: 100%">
+  <source src="images/real-flow-pyramid.mp4" type="video/mp4">
+  Your browser does not support embedded MP4 video.
+</video>
+
+Regenerate it with
+`examples/03-measuring-visual-motion/real-flow-pyramid/README.md`.
 
 ---
 
