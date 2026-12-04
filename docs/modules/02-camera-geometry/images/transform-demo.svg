@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 235" role="img" aria-labelledby="title desc">
+  <title id="title">Effects of five two-dimensional transform models</title>
+  <desc id="desc">A dashed reference shape and a blue transformed shape compare identity, translation, similarity, affine, and homography.</desc>
+  <style>.title{font:700 16px system-ui;fill:#172554}</style>
+  <rect width="920" height="235" fill="#e0f2fe" rx="16"/>
+  <g transform="translate(20 55)">
+      <rect width="155" height="135" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="77.5" y="-16" text-anchor="middle" class="title">Identity</text>
+      <polygon points="25.0,25.0 95.0,25.0 95.0,55.0 60.0,55.0 60.0,95.0 25.0,95.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <polygon points="25.0,25.0 95.0,25.0 95.0,55.0 60.0,55.0 60.0,95.0 25.0,95.0" fill="#38bdf8" fill-opacity=".35" stroke="#0369a1" stroke-width="3"/>
+    </g>
+<g transform="translate(200 55)">
+      <rect width="155" height="135" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="77.5" y="-16" text-anchor="middle" class="title">Translation</text>
+      <polygon points="25.0,25.0 95.0,25.0 95.0,55.0 60.0,55.0 60.0,95.0 25.0,95.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <polygon points="47.0,37.0 117.0,37.0 117.0,67.0 82.0,67.0 82.0,107.0 47.0,107.0" fill="#38bdf8" fill-opacity=".35" stroke="#0369a1" stroke-width="3"/>
+    </g>
+<g transform="translate(380 55)">
+      <rect width="155" height="135" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="77.5" y="-16" text-anchor="middle" class="title">Similarity</text>
+      <polygon points="25.0,25.0 95.0,25.0 95.0,55.0 60.0,55.0 60.0,95.0 25.0,95.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <polygon points="39.4,39.1 94.5,23.2 101.3,46.9 73.7,54.8 82.8,86.3 55.2,94.2" fill="#38bdf8" fill-opacity=".35" stroke="#0369a1" stroke-width="3"/>
+    </g>
+<g transform="translate(560 55)">
+      <rect width="155" height="135" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="77.5" y="-16" text-anchor="middle" class="title">Affine</text>
+      <polygon points="25.0,25.0 95.0,25.0 95.0,55.0 60.0,55.0 60.0,95.0 25.0,95.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <polygon points="35.5,37.5 92.9,29.1 101.3,56.1 72.6,60.3 83.8,96.3 55.1,100.5" fill="#38bdf8" fill-opacity=".35" stroke="#0369a1" stroke-width="3"/>
+    </g>
+<g transform="translate(740 55)">
+      <rect width="155" height="135" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="77.5" y="-16" text-anchor="middle" class="title">Homography</text>
+      <polygon points="25.0,25.0 95.0,25.0 95.0,55.0 60.0,55.0 60.0,95.0 25.0,95.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <polygon points="26.6,28.0 76.5,26.3 76.6,45.7 53.7,47.5 54.5,73.2 29.9,76.7" fill="#38bdf8" fill-opacity=".35" stroke="#0369a1" stroke-width="3"/>
+    </g>
+  <text x="460" y="218" text-anchor="middle" style="font:14px system-ui;fill:#334155">Dashed: original · Blue: transformed</text>
+</svg>

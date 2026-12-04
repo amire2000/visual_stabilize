@@ -1,0 +1,9 @@
+[project]
+name = "learning-site-template"
+version = "0.1.0"
+description = "A reusable MkDocs Material template for technical learning sites"
+requires-python = ">=3.11"
+dependencies = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.7.7",
+]

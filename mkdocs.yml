@@ -1,0 +1,36 @@
+site_name: Drone Video Stabilization for Visual Tracking
+site_description: Build a classical drone-camera stabilizer for single-object tracking and state estimation
+site_url: https://amire2000.github.io/visual_stabilize/
+theme:
+  name: material
+  features:
+    - content.code.copy
+extra_javascript:
+  - javascripts/quiz.js
+  - javascripts/mermaid.mjs
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+extra_css:
+  - stylesheets/quiz.css
+  - stylesheets/mermaid.css
+  - stylesheets/course.css
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      base_path:
+        - .
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Roadmap: roadmap.md
+  - Syllabus: syllabus.md
+  - Sources: sources.md
+  - "Module 0: Why Stabilization Matters": modules/00-motivation/index.md
+  - "Module 2: Camera Geometry and 2D Transforms": modules/02-camera-geometry/index.md

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">Parallax and lens distortion failure modes</title><desc id="desc">The left side shows near and far points shifting by different amounts as a camera translates. The right side compares barrel distortion with an undistorted grid.</desc>
+  <rect width="1000" height="430" rx="18" fill="#f8fafc"/><g font-family="system-ui" fill="#0f172a">
+  <text x="250" y="38" text-anchor="middle" font-size="21" font-weight="700">Parallax: depth changes apparent motion</text><path d="M45 350H470" stroke="#64748b" stroke-width="3"/>
+  <g transform="translate(90 270)"><path d="M0 65l25-50 25 50z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><circle cx="25" cy="26" r="7" fill="#2563eb"/><text x="25" y="92" text-anchor="middle">frame 1</text></g><g transform="translate(190 270)"><path d="M0 65l25-50 25 50z" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/><circle cx="25" cy="26" r="7" fill="#7c3aed"/><text x="25" y="92" text-anchor="middle">frame 2</text></g>
+  <circle cx="330" cy="230" r="12" fill="#dc2626"/><text x="350" y="235" fill="#b91c1c">near point</text><circle cx="410" cy="100" r="12" fill="#0f766e"/><text x="430" y="105" fill="#0f766e">far point</text>
+  <g stroke-width="2" stroke-dasharray="5 4"><path d="M115 296L330 230M215 296L330 230" stroke="#dc2626"/><path d="M115 296L410 100M215 296L410 100" stroke="#0f766e"/></g>
+  <path d="M90 185h105" stroke="#dc2626" stroke-width="7"/><path d="M90 150h45" stroke="#0f766e" stroke-width="7"/><text x="145" y="215" text-anchor="middle" font-size="14">near image motion is larger</text>
+  <path d="M500 55V385" stroke="#cbd5e1" stroke-width="3"/><text x="750" y="38" text-anchor="middle" font-size="21" font-weight="700">Lens distortion: straight lines bend</text>
+  <g transform="translate(555 75)"><rect width="180" height="260" fill="#e0f2fe" stroke="#0284c7"/><g stroke="#64748b"><path d="M36 0v260M72 0v260M108 0v260M144 0v260M0 52h180M0 104h180M0 156h180M0 208h180"/></g><text x="90" y="288" text-anchor="middle">ideal pinhole grid</text></g>
+  <g transform="translate(775 75)" fill="none" stroke="#c2410c"><rect width="180" height="260" stroke="#c2410c"/><path d="M42 0Q25 130 42 260M76 0Q68 130 76 260M104 0Q112 130 104 260M138 0Q155 130 138 260M0 62Q90 40 180 62M0 105Q90 95 180 105M0 155Q90 165 180 155M0 198Q90 220 180 198"/><text x="90" y="288" text-anchor="middle" fill="#0f172a" stroke="none">barrel-distorted grid</text></g>
+  <text x="500" y="410" text-anchor="middle" fill="#334155">A single 3×3 homography cannot remove depth-dependent parallax or nonlinear lens distortion.</text>
+  </g>
+</svg>

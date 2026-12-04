@@ -1,0 +1,29 @@
+.quiz-option {
+  border: 1px solid transparent;
+  border-radius: 0.2rem;
+  display: block;
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.6rem;
+}
+
+.quiz-option-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+[data-md-color-scheme="slate"] .quiz-option-correct {
+  background: #14532d;
+  border-color: #4ade80;
+}
+
+.quiz-check {
+  background: var(--md-primary-fg-color);
+  border: 0;
+  border-radius: 0.2rem;
+  color: var(--md-primary-bg-color);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+}
+
+.quiz-result { font-weight: 600; }

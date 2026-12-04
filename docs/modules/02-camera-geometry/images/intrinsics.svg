@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+  <title id="title">Camera intrinsic parameters on the pixel plane</title><desc id="desc">An image grid shows the principal point, focal scales, pixel axes, and an intrinsic matrix.</desc>
+  <defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#cbd5e1"/></pattern><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#0369a1"/></marker></defs>
+  <rect width="920" height="430" rx="18" fill="#f8fafc"/><g font-family="system-ui" fill="#0f172a">
+  <rect x="55" y="55" width="490" height="315" fill="url(#grid)" stroke="#334155" stroke-width="3"/><text x="55" y="42" font-weight="700">pixel image</text>
+  <path d="M55 55H525" stroke="#0369a1" stroke-width="3" marker-end="url(#ar)"/><path d="M55 55V350" stroke="#0369a1" stroke-width="3" marker-end="url(#ar)"/><text x="532" y="65" fill="#0369a1">u</text><text x="42" y="365" fill="#0369a1">v</text>
+  <g stroke="#dc2626" stroke-width="4"><path d="M275 180h40"/><path d="M295 160v40"/></g><circle cx="295" cy="180" r="7" fill="#dc2626"/><text x="315" y="153" fill="#b91c1c" font-weight="700">principal point (c<tspan baseline-shift="sub">x</tspan>, c<tspan baseline-shift="sub">y</tspan>)</text>
+  <circle cx="430" cy="280" r="8" fill="#7c3aed"/><text x="445" y="305" fill="#5b21b6">pixel (u, v)</text><path d="M295 180H430V280" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+  <g transform="translate(610 80)"><text x="115" y="0" text-anchor="middle" font-size="20" font-weight="700">intrinsic matrix K</text><text x="0" y="70" font-family="monospace" font-size="25">⎡ fₓ  0  cₓ ⎤</text><text x="0" y="108" font-family="monospace" font-size="25">⎢ 0  fᵧ  cᵧ ⎥</text><text x="0" y="146" font-family="monospace" font-size="25">⎣ 0   0   1 ⎦</text></g>
+  <g transform="translate(610 270)" font-size="16"><circle cx="8" cy="0" r="5" fill="#0284c7"/><text x="24" y="6"><tspan font-weight="700">fₓ, fᵧ</tspan>: focal scale in pixels</text><circle cx="8" cy="42" r="5" fill="#dc2626"/><text x="24" y="48"><tspan font-weight="700">cₓ, cᵧ</tspan>: optical-axis location</text><circle cx="8" cy="84" r="5" fill="#7c3aed"/><text x="24" y="90"><tspan font-weight="700">u, v</tspan>: measured pixel</text></g>
+  </g>
+</svg>

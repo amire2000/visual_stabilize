@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+  <title id="title">Homogeneous coordinate transform pipeline</title><desc id="desc">A pixel becomes a three-vector, is multiplied by a homography, then divided by its scale to return to pixels.</desc>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#0369a1"/></marker></defs>
+  <rect width="1000" height="310" rx="18" fill="#f8fafc"/><g font-family="system-ui" text-anchor="middle">
+  <g transform="translate(35 60)"><rect width="190" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="95" y="35" font-weight="700" fill="#1e3a8a">Pixel point</text><text x="95" y="85" font-size="25" fill="#0f172a">(x, y)</text><text x="95" y="120" fill="#475569">ordinary 2D</text></g>
+  <g transform="translate(285 60)"><rect width="190" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="95" y="35" font-weight="700" fill="#4c1d95">Lift to 3D vector</text><text x="95" y="85" font-size="25" fill="#0f172a">p = [x, y, 1]ᵀ</text><text x="95" y="120" fill="#475569">homogeneous form</text></g>
+  <g transform="translate(535 60)"><rect width="190" height="150" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="95" y="35" font-weight="700" fill="#134e4a">Apply transform</text><text x="95" y="85" font-size="25" fill="#0f172a">q = H p</text><text x="95" y="120" fill="#475569">q = [a, b, w]ᵀ</text></g>
+  <g transform="translate(785 60)"><rect width="180" height="150" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="90" y="35" font-weight="700" fill="#7c2d12">Return to pixels</text><text x="90" y="85" font-size="23" fill="#0f172a">(a/w, b/w)</text><text x="90" y="120" fill="#475569">perspective divide</text></g>
+  <g stroke="#0369a1" stroke-width="3" marker-end="url(#arr)"><path d="M230 135H275"/><path d="M480 135H525"/><path d="M730 135H775"/></g>
+  <text x="500" y="260" fill="#334155" font-size="17">[x, y, 1]ᵀ and [2x, 2y, 2]ᵀ describe the same 2D point because only their ratio matters.</text>
+  </g>
+</svg>

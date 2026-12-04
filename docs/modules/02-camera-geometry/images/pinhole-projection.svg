@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+  <title id="title">Pinhole projection and depth</title><desc id="desc">Two equal-height objects at different depths project to different image heights through a camera center.</desc>
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#334155"/></marker></defs>
+  <rect width="900" height="400" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui" fill="#0f172a"><text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700">Same world size, different pixel size</text>
+  <path d="M90 320H835" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/><text x="825" y="346">Z<tspan baseline-shift="sub">c</tspan> depth</text>
+  <circle cx="180" cy="220" r="9" fill="#7c3aed"/><text x="180" y="195" text-anchor="middle" font-weight="700">camera center</text>
+  <path d="M260 70V350" stroke="#0284c7" stroke-width="6"/><text x="260" y="375" text-anchor="middle">image plane</text>
+  <path d="M540 320V155M540 320l-12-22M540 320l12-22" stroke="#0f766e" stroke-width="7"/><text x="540" y="135" text-anchor="middle" fill="#0f766e">near object</text>
+  <path d="M790 320V155M790 320l-12-22M790 320l12-22" stroke="#c2410c" stroke-width="7"/><text x="790" y="135" text-anchor="middle" fill="#c2410c">far object</text>
+  <g stroke-width="2.5" fill="none"><path d="M180 220L540 155M180 220L540 320" stroke="#0f766e"/><path d="M180 220L790 155M180 220L790 320" stroke="#c2410c"/></g>
+  <path d="M260 205V240" stroke="#0f766e" stroke-width="8"/><path d="M260 210V232" stroke="#c2410c" stroke-width="4"/>
+  <path d="M180 278H260" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="220" y="302" text-anchor="middle">focal length f</text>
+  <rect x="325" y="55" width="235" height="62" rx="10" fill="#e0f2fe" stroke="#0284c7"/><text x="442" y="82" text-anchor="middle" font-size="18">projected size ∝ f / Z<tspan baseline-shift="sub">c</tspan></text><text x="442" y="105" text-anchor="middle" font-size="14">greater depth → smaller image</text>
+  </g>
+</svg>
