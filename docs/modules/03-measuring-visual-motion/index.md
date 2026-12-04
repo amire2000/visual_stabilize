@@ -29,14 +29,20 @@ belong to the same scene point.
 
 ![Feature points in two frames connected by displacement arrows](images/correspondence.svg)
 
-For each tracked point, we record a pair
+For each tracked point, we record its coordinates in the two frames and
+calculate the displacement:
+
 \[
-\mathbf{p}_t=(u_t,v_t),\qquad \mathbf{p}_{t+1}=(u_{t+1},v_{t+1}).
+\begin{aligned}
+\mathbf{p}_t &= (u_t, v_t), &\quad
+\mathbf{p}_{t+1} &= (u_{t+1}, v_{t+1}),\\
+\mathbf{d}_t &= \mathbf{p}_{t+1} - \mathbf{p}_t.
+\end{aligned}
 \]
-The displacement is
-\[
-\mathbf{d}_t=\mathbf{p}_{t+1}-\mathbf{p}_t.
-\]
+
+Here, \(\mathbf{p}_t\) is the feature location in the earlier frame,
+\(\mathbf{p}_{t+1}\) is its location in the next frame, and \(\mathbf{d}_t\)
+is the measured image motion.
 Many background point displacements tend to agree when the camera moves. Later,
 Module 4 will robustly fit a transform to these measurements.
 

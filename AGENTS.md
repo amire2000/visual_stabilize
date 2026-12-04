@@ -49,6 +49,12 @@ When adding a lesson:
    line. Bold the operator symbol and include its name, meaning, and a short
    inline example. Use the same format for groups of syntax symbols, naming
    them accurately as patterns, markers, or punctuation rather than operators.
+10. Write mathematical notation in MathJax delimiters: `\( ... \)` inline and
+    `\[ ... \]` for display equations. In subscripts or superscripts with more
+    than one character, always brace the full expression (for example,
+    `p_{t+1}` and `X_c`, not `p_t+1` or `Xc`). Use `\mathbf{p}_t` for vector
+    notation, and preview the built page to confirm delimiters and subscripts
+    render as intended; do not use plain square brackets as equation delimiters.
 
 ### Heading color schema
 
