@@ -64,6 +64,8 @@ blue = color[120, 300, 0]    # OpenCV stores color as B, G, R
 The `(y, x)` array order differs from the `(x, y)` point notation commonly used
 by geometry. Write the conversion explicitly when moving between them:
 
+![Image frame coordinates with the origin at the top left](images/frame-coordinates.svg)
+
 \[
 \text{array index}=(y,x),
 \qquad
