@@ -20,11 +20,11 @@ Expected output:
 ```text
 Detected corners: 80
 Successful tracks: 80
-Created outputs/03-measuring-visual-motion/lucas-kanade-basics.png
+Created docs/modules/03-measuring-visual-motion/images/lucas-kanade-basics-result.png
 ```
 
 The actual corner count can change if detector parameters are modified. Open
-`outputs/03-measuring-visual-motion/lucas-kanade-basics.png` to see orange
+`docs/modules/03-measuring-visual-motion/images/lucas-kanade-basics-result.png` to see orange
 motion arrows and green tracked points.
 
 ## Limitations

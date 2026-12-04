@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-OUTPUT = Path("outputs/03-measuring-visual-motion/lucas-kanade-basics.png")
+OUTPUT = Path("docs/modules/03-measuring-visual-motion/images/lucas-kanade-basics-result.png")
 
 
 def make_frames() -> tuple[np.ndarray, np.ndarray]:

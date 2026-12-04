@@ -207,9 +207,38 @@ Run the complete beginner example with:
 uv run python examples/03-measuring-visual-motion/lucas-kanade-basics/main.py
 ```
 
-It writes `outputs/03-measuring-visual-motion/lucas-kanade-basics.png`, where
-orange arrows show displacement and green dots show the tracked endpoints. The
-full instructions are in
+The complete source is:
+
+```python
+"""Track Shi-Tomasi corners in two simple synthetic frames."""
+
+import cv2
+import numpy as np
+
+first, second = make_frames()
+
+corners = cv2.goodFeaturesToTrack(
+    first, maxCorners=80, qualityLevel=0.01, minDistance=12
+)
+
+next_points, status, _ = cv2.calcOpticalFlowPyrLK(
+    first, second, corners, None, winSize=(21, 21), maxLevel=2
+)
+
+for start, end, found in zip(corners, next_points, status.ravel()):
+    if found:
+        start_xy = tuple(np.round(start.ravel()).astype(int))
+        end_xy = tuple(np.round(end.ravel()).astype(int))
+        cv2.arrowedLine(report, start_xy, end_xy, (0, 180, 255), 2)
+```
+
+The runnable file also contains the small frame generator, error checks, and
+image-saving code. It writes the result below, where orange arrows show
+displacement and green dots show tracked endpoints:
+
+![Lucas-Kanade result showing tracked corners and motion arrows](images/lucas-kanade-basics-result.png)
+
+The full instructions are in
 `examples/03-measuring-visual-motion/lucas-kanade-basics/README.md`.
 
 The core assumption is **small motion between frames**. Large jumps can move a
