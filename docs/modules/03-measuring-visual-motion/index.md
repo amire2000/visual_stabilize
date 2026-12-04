@@ -283,6 +283,18 @@ displacement and green dots show tracked endpoints:
 
 ![Lucas-Kanade result showing tracked corners and motion arrows](images/lucas-kanade-basics-result.png)
 
+Read the result from left to right in each arrow:
+
+- The **blue dot** is the corner location from the first frame.
+- The **orange arrow** is the displacement estimated by Lucas–Kanade.
+- The **green dot** is the predicted location in the second frame.
+
+The repeated square pattern is synthetic texture created for the demo. The
+whole pattern was shifted by a known amount, so the arrows should point in a
+similar direction and have similar length. In real footage, disagreement among
+arrows can come from blur, moving objects, parallax, or failed matches. That is
+why the next stages use forward-backward checks and RANSAC.
+
 The full instructions are in
 `examples/03-measuring-visual-motion/lucas-kanade-basics/README.md`.
 

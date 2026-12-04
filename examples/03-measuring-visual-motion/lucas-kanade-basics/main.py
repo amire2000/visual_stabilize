@@ -43,13 +43,19 @@ def main() -> None:
     if next_points is None or status is None:
         raise RuntimeError("Lucas-Kanade returned no tracks")
 
-    report = cv2.cvtColor(second, cv2.COLOR_GRAY2BGR)
+    report = cv2.cvtColor(cv2.bitwise_not(second), cv2.COLOR_GRAY2BGR)
+    cv2.putText(report, "Lucas-Kanade: old point -> new point", (12, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (15, 23, 42), 2, cv2.LINE_AA)
+    cv2.circle(report, (18, 275), 5, (220, 80, 30), -1)
+    cv2.putText(report, "blue = old corner", (30, 280), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (15, 23, 42), 1, cv2.LINE_AA)
+    cv2.circle(report, (210, 275), 5, (40, 180, 70), -1)
+    cv2.putText(report, "green = new location", (222, 280), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (15, 23, 42), 1, cv2.LINE_AA)
     for start, end, found in zip(corners, next_points, status.ravel()):
         if not found:
             continue
         start_xy = tuple(np.round(start.ravel()).astype(int))
         end_xy = tuple(np.round(end.ravel()).astype(int))
-        cv2.arrowedLine(report, start_xy, end_xy, (0, 180, 255), 2, tipLength=0.25)
+        cv2.arrowedLine(report, start_xy, end_xy, (0, 140, 240), 2, tipLength=0.25)
+        cv2.circle(report, start_xy, 4, (220, 80, 30), -1)
         cv2.circle(report, end_xy, 4, (40, 210, 70), -1)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
