@@ -51,9 +51,9 @@ Follow one stationary landmark from the world into the recorded image:
 3. **Normalized coordinates** divide horizontal and vertical position by depth.
 4. **Pixel coordinates** scale and shift the normalized point onto the sensor.
 
-Stabilization starts at the final stage. Feature tracking gives pixel pairs such
-as ((u_t,v_t)) and ((u_{t+1},v_{t+1})). Later modules use many such pairs to
-estimate the shared camera motion.
+Stabilization starts at the final stage. Feature tracking gives pixel
+correspondences such as \((u_t, v_t) \leftrightarrow (u_{t+1}, v_{t+1})\).
+Later modules use many such pairs to estimate the shared camera motion.
 
 ---
 
