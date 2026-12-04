@@ -136,6 +136,51 @@ f_x & 0 & c_x\\
 - **(u, v) — pixel coordinates:** name the measured column and row, for
   example a feature may be at ((u,v)=(420,180)).
 
+### What focal scale means
+
+The focal scale is the camera's focal length expressed in **pixels**. It tells
+how many pixels a unit of normalized image distance covers. For example, if
+\(x=X_c/Z_c=0.1\) and \(f_x=800\) pixels, the point lies \(800\cdot0.1=80\)
+pixels to the right of the principal point:
+
+\[
+u = c_x + f_x\frac{X_c}{Z_c}.
+\]
+
+So \(X_c/Z_c\) is not the focal scale. It is a dimensionless coordinate; \(f_x\)
+converts that coordinate to pixel distance.
+
+### How to calculate focal scale
+
+If you know the physical focal length \(f\) and the sensor pixel pitch \(s_x\)
+(physical width of one pixel), then
+
+\[
+f_x = \frac{f}{s_x}.
+\]
+
+Use the same physical units for both values. For instance, a \(4\,\mathrm{mm}\)
+focal length and \(0.005\,\mathrm{mm/pixel}\) pixel pitch give
+\(f_x=800\) pixels. Likewise, \(f_y=f/s_y\), where \(s_y\) is vertical pixel
+pitch. Many cameras have square pixels, so these values are often close, but
+calibration estimates them separately.
+
+Usually, you do not need to measure pixel pitch yourself. Camera calibration
+estimates \(f_x\), \(f_y\), \(c_x\), and \(c_y\) from several images of a known
+pattern, such as a checkerboard. The algorithm adjusts these values until
+projected pattern points line up with their observed pixel locations.
+Calibration is specific to a camera and image size; changing zoom, focus, or
+resolution can change the effective intrinsics.
+
+<div class="quiz" data-answer="pixels" data-explanation="Focal scale converts dimensionless normalized image distance into pixel distance from the principal point.">
+  <p><strong>Checkpoint:</strong> If normalized coordinate x = 0.1 and fₓ = 800 pixels, how far is the pixel from cₓ horizontally?</p>
+  <label class="quiz-option"><input type="radio" name="geometry-focal-scale" value="80"> 80 pixels.</label>
+  <label class="quiz-option"><input type="radio" name="geometry-focal-scale" value="800"> 800 pixels.</label>
+  <label class="quiz-option"><input type="radio" name="geometry-focal-scale" value="0.1"> 0.1 pixels.</label>
+  <button class="quiz-check" type="button">Check answer</button>
+  <p class="quiz-result" aria-live="polite"></p>
+</div>
+
 The intrinsic matrix models ideal perspective. Real lenses also bend rays.
 Calibration estimates both (K) and distortion coefficients so an image can be
 undistorted before a global motion model is fitted.
