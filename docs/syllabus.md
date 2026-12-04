@@ -28,7 +28,7 @@ Lesson pages will be linked here as they are implemented.
 
 ---
 
-## 3. Measuring Visual Motion
+## [3. Measuring Visual Motion](modules/03-measuring-visual-motion/index.md)
 
 - Detect Shi–Tomasi corners and track them with pyramidal Lucas–Kanade optical
   flow.

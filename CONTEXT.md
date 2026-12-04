@@ -18,6 +18,11 @@ same components for a live OpenCV stream.
   target relative to that scene.
 - A **feature** is a repeatable image point. A **correspondence** associates the
   same scene point between frames.
+- **Optical flow** estimates how image points move between nearby frames.
+  **Forward-backward error** checks tracking consistency by tracking a point
+  forward and then back to its starting frame.
+- **ORB** is a binary feature detector and descriptor used to match points when
+  local tracking needs recovery or reference registration.
 - A **transform** maps points between coordinate systems. The course progresses
   through translation, rigid, similarity, affine, and projective models.
 - A **homography** is a projective transform suitable for a planar scene or a

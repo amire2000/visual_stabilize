@@ -47,6 +47,8 @@ the same stabilization, tracking, and estimation logic.
 - [Real drone comparison](../../examples/00-motivation/real-drone-demo/README.md)
 - [Module 2: Camera Geometry and 2D Transforms](../../docs/modules/02-camera-geometry/index.md)
 - [2D transform demo](../../examples/02-camera-geometry/transform-demo/README.md)
+- [Module 3: Measuring Visual Motion](../../docs/modules/03-measuring-visual-motion/index.md)
+- [Visual motion demo](../../examples/03-measuring-visual-motion/feature-tracking/README.md)
 
 Later lesson pages and runnable examples will be linked when they are
 implemented.
