@@ -220,21 +220,22 @@ For a homography (H),
 (x',y') = \left(\frac{a}{w},\frac{b}{w}\right).
 \]
 
-The symbol (sim) means “equal up to a nonzero scale,” so the same relationship
-is often shortened to (p' \sim Hp).
+The symbol \(\sim\) means “equal up to a nonzero scale,” so the same relationship
+is often shortened to \(p' \sim Hp\).
 
-- **([x,y,1]^T) — homogeneous point pattern:** adds a scale coordinate, for
-  example ([10,20,1]^T).
-- **(H) — transform matrix:** maps the source point to an unnormalized target,
-  for example (q=Hp).
-- **(sim) — projective equivalence marker:** says vectors differing only by
-  scale represent the same point, for example ([2,4,2]^T\sim[1,2,1]^T).
+- **\([x,y,1]^T\) — homogeneous point pattern:** adds a scale coordinate, for
+  example \([10,20,1]^T\).
+- **\(H\) — transform matrix:** maps the source point to an unnormalized target,
+  for example \(q=Hp\).
+- **\(\sim\) — projective equivalence marker:** says vectors differing only by
+  scale represent the same point, for example
+  \([2,4,2]^T\sim[1,2,1]^T\).
 
-<div class="quiz" data-answer="divide" data-explanation="A homography produces [a,b,w]ᵀ; dividing a and b by w returns the ordinary 2D point and creates perspective effects.">
-  <p><strong>Checkpoint:</strong> After computing q = Hp = [a,b,w]ᵀ, how do you recover a pixel?</p>
-  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="drop"> Drop w and use (a,b).</label>
-  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="divide"> Use (a/w,b/w).</label>
-  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="multiply"> Use (aw,bw).</label>
+<div class="quiz" data-answer="divide" data-explanation="A homography produces \([a,b,w]^T\); dividing a and b by w returns the ordinary 2D point and creates perspective effects.">
+  <p><strong>Checkpoint:</strong> After computing \(q=Hp=[a,b,w]^T\), how do you recover a pixel?</p>
+  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="drop"> Drop \(w\) and use \((a,b)\).</label>
+  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="divide"> Use \((a/w,b/w)\).</label>
+  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="multiply"> Use \((aw,bw)\).</label>
   <button class="quiz-check" type="button">Check answer</button>
   <p class="quiz-result" aria-live="polite"></p>
 </div>
