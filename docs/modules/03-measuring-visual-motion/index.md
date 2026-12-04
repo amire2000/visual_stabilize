@@ -131,6 +131,38 @@ One pixel does not provide enough information to recover two motion components.
 Lucas–Kanade combines a neighborhood of pixels, assuming they share similar
 local motion, to solve for \((\Delta u,\Delta v)\).
 
+### What “nearby image gradients” means
+
+An image gradient measures how quickly brightness changes around a pixel. In a
+small neighborhood, Lucas–Kanade uses two directional derivatives:
+
+\[
+I_x = \frac{\partial I}{\partial u},
+\qquad
+I_y = \frac{\partial I}{\partial v}.
+\]
+
+\(I_x\) is strong near a vertical edge because brightness changes as we move
+left or right. \(I_y\) is strong near a horizontal edge because brightness
+changes as we move up or down. “Nearby” means the pixels inside the local
+tracking window around one feature, not pixels from the entire image.
+
+![Three real image sequences showing the original patch, horizontal gradient Ix, and vertical gradient Iy](images/gradient-sequences.png)
+
+Each row is one real scene. Bright colors in the gradient panels mark places
+where brightness changes strongly; dark regions provide little directional
+evidence. Lucas–Kanade combines many \((I_x,I_y)\) samples in its window with
+the observed brightness changes to estimate one displacement for the patch.
+
+An isolated straight edge still creates an ambiguity: motion along the edge is
+hard to determine because the pixels look similar after sliding along it. A
+corner or textured patch has strong evidence in both directions, which is why
+Shi–Tomasi corners are good inputs for optical flow.
+
+The runnable example at
+`examples/03-measuring-visual-motion/gradient-visualization/README.md`
+regenerates this three-row image from the local real-image assets.
+
 The core assumption is **small motion between frames**. Large jumps can move a
 feature outside the local search region, which is why the method uses image
 pyramids.
