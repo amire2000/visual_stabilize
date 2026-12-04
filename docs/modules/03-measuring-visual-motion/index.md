@@ -115,10 +115,18 @@ like they did in the previous frame?” It searches near the old location and
 uses nearby image gradients to refine the new location.
 
 Under a simple brightness-constancy assumption, a pixel keeps roughly the same
-brightness while moving:
+brightness while moving. If the point moves by \((\Delta u,\Delta v)\) between
+two consecutive frames, then:
+
 \[
-I(u,v,t)\approx I(u+\Delta u,v+\Delta v,t+1).
+I(u, v, t)
+\;\approx\;
+I\!\left(u + \Delta u,\; v + \Delta v,\; t + 1\right).
 \]
+
+The left side samples the point before the motion. The right side samples the
+new location in the next frame. The approximation allows small changes from
+noise, lighting, and interpolation.
 One pixel does not provide enough information to recover two motion components.
 Lucas–Kanade combines a neighborhood of pixels, assuming they share similar
 local motion, to solve for \((\Delta u,\Delta v)\).
