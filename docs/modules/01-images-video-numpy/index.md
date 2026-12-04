@@ -56,9 +56,10 @@ NumPy indexes a frame as `frame[row, column]`, which is `frame[y, x]` in image
 coordinates. The first index moves down; the second moves right.
 
 ```python
-pixel = gray[120, 300]       # row 120, column 300
-blue_pixel = color[120, 300] # three channel values at that pixel
-blue = color[120, 300, 0]    # OpenCV stores color as B, G, R
+x, y = 250, 150
+pixel = gray[y, x]           # frame[150, 250]
+blue_pixel = color[y, x]     # three channel values at that pixel
+blue = color[y, x, 0]        # OpenCV stores color as B, G, R
 ```
 
 The `(y, x)` array order differs from the `(x, y)` point notation commonly used
@@ -72,9 +73,9 @@ by geometry. Write the conversion explicitly when moving between them:
 \text{geometric point}=(x,y).
 \]
 
-This small convention prevents many tracking bugs. A point `[120, 300]` usually
-means `(x=120, y=300)` in a point list, but `image[120, 300]` means row 120 and
-column 300.
+This small convention prevents many tracking bugs. A point `[250, 150]` usually
+means `(x=250, y=150)` in a point list, but `image[150, 250]` means row 150 and
+column 250.
 
 ---
 
