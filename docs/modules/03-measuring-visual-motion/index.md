@@ -196,8 +196,27 @@ Each line has one responsibility:
 2. `calcOpticalFlowPyrLK` receives the two grayscale frames and the old points.
    `winSize` sets the local search window; `maxLevel=2` allows two smaller
    pyramid levels for larger displacement.
-3. `status` contains one success flag per point. A later production pipeline
-   also checks forward-backward error and a robust camera-motion model.
+3. The method returns three arrays:
+
+   - `next_points`: the estimated locations in the second frame, with shape
+     `(N, 1, 2)`. The final `2` stores the floating-point `(u, v)` coordinate.
+   - `status`: one byte per point, with shape `(N, 1)`. A value of `1` means
+     OpenCV found a usable track; `0` means the search failed.
+   - `err`: one tracking error value per point, also shaped `(N, 1)`. Smaller
+     values usually mean a better local match, but this value alone does not
+     detect moving objects or globally incorrect matches.
+
+   A typical filtering step is:
+
+   ```python
+   good_old = corners[status.ravel() == 1]
+   good_new = next_points[status.ravel() == 1]
+   ```
+
+   `good_old[i]` and `good_new[i]` remain a correspondence pair. The arrays
+   must be filtered with the same mask so an old point is never paired with a
+   different new point. A production pipeline also checks forward-backward
+   error and a robust camera-motion model.
 4. `draw_arrow` is a placeholder for visualization. The runnable file contains
    the complete drawing code using `cv2.arrowedLine`.
 
