@@ -4,6 +4,7 @@ set -euo pipefail
 readonly OWNER="amire2000"
 readonly REPOSITORY_NAME="visual_stabilize"
 readonly REPOSITORY="${OWNER}/${REPOSITORY_NAME}"
+readonly HTTPS_ORIGIN="https://github.com/${REPOSITORY}.git"
 readonly DESCRIPTION="A visual, beginner-friendly course on classical drone video stabilization for object tracking and state estimation."
 readonly PAGES_URL="https://${OWNER}.github.io/${REPOSITORY_NAME}/"
 readonly COMMIT_MESSAGE="Deploy drone video stabilization course"
@@ -46,14 +47,16 @@ fi
 
 if gh repo view "${REPOSITORY}" >/dev/null 2>&1; then
   if ! git remote get-url origin >/dev/null 2>&1; then
-    git remote add origin "git@github.com:${REPOSITORY}.git"
+    git remote add origin "${HTTPS_ORIGIN}"
   fi
 else
   gh repo create "${REPOSITORY}" --public --source="${PROJECT_ROOT}" --remote=origin
 fi
 
 readonly ORIGIN_URL="$(git remote get-url origin)"
-if [[ "${ORIGIN_URL}" != "git@github.com:${REPOSITORY}.git" && "${ORIGIN_URL}" != "https://github.com/${REPOSITORY}.git" ]]; then
+if [[ "${ORIGIN_URL}" == "git@github.com:${REPOSITORY}.git" ]]; then
+  git remote set-url origin "${HTTPS_ORIGIN}"
+elif [[ "${ORIGIN_URL}" != "${HTTPS_ORIGIN}" ]]; then
   echo "Refusing to push unexpected origin: ${ORIGIN_URL}" >&2
   exit 1
 fi
@@ -67,7 +70,8 @@ gh repo edit "${REPOSITORY}" \
   --homepage "${PAGES_URL}" \
   "${topic_flags[@]}"
 
-git push --set-upstream origin main
+git -c credential.helper= -c "credential.helper=!gh auth git-credential" \
+  push --set-upstream origin main
 
 if gh api "repos/${REPOSITORY}/pages" >/dev/null 2>&1; then
   gh api --method PUT "repos/${REPOSITORY}/pages" -f build_type=workflow >/dev/null
