@@ -231,11 +231,11 @@ is often shortened to \(p' \sim Hp\).
   scale represent the same point, for example
   \([2,4,2]^T\sim[1,2,1]^T\).
 
-<div class="quiz" data-answer="divide" data-explanation="A homography produces \([a,b,w]^T\); dividing a and b by w returns the ordinary 2D point and creates perspective effects.">
-  <p><strong>Checkpoint:</strong> After computing \(q=Hp=[a,b,w]^T\), how do you recover a pixel?</p>
-  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="drop"> Drop \(w\) and use \((a,b)\).</label>
-  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="divide"> Use \((a/w,b/w)\).</label>
-  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="multiply"> Use \((aw,bw)\).</label>
+<div class="quiz" data-answer="divide" data-explanation="A homography produces the homogeneous vector [a, b, w]. Dividing a and b by w returns the ordinary 2D pixel and creates perspective effects.">
+  <p><strong>Checkpoint:</strong> After computing <code>q = H p = [a, b, w]</code>, how do you recover a pixel?</p>
+  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="drop"> Drop <code>w</code> and use <code>(a, b)</code>.</label>
+  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="divide"> Divide by <code>w</code> and use <code>(a/w, b/w)</code>.</label>
+  <label class="quiz-option"><input type="radio" name="geometry-homogeneous" value="multiply"> Multiply by <code>w</code> and use <code>(aw, bw)</code>.</label>
   <button class="quiz-check" type="button">Check answer</button>
   <p class="quiz-result" aria-live="polite"></p>
 </div>
