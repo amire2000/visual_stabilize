@@ -11,7 +11,7 @@ Lesson pages will be linked here as they are implemented.
 
 ---
 
-## 1. Images, Video, NumPy, and Coordinates
+## [1. Images, Video, NumPy, and Coordinates](modules/01-images-video-numpy/index.md)
 
 - Represent grayscale and color images as NumPy arrays.
 - Read frames, inspect shapes and data types, and use image coordinates.

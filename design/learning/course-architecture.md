@@ -43,6 +43,8 @@ the same stabilization, tracking, and estimation logic.
 - [Syllabus](../../docs/syllabus.md)
 - [Dataset sources](../../docs/sources.md)
 - [Module 0: Why Stabilization Matters](../../docs/modules/00-motivation/index.md)
+- [Module 1: Images, Video, NumPy, and Coordinates](../../docs/modules/01-images-video-numpy/index.md)
+- [NumPy array basics](../../examples/01-images-video-numpy/array-basics/README.md)
 - [Synthetic jitter demo](../../examples/00-motivation/jitter-demo/README.md)
 - [Real drone comparison](../../examples/00-motivation/real-drone-demo/README.md)
 - [Module 2: Camera Geometry and 2D Transforms](../../docs/modules/02-camera-geometry/index.md)

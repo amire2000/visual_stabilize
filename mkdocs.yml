@@ -33,6 +33,7 @@ nav:
   - Syllabus: syllabus.md
   - Sources: sources.md
   - "Module 0: Why Stabilization Matters": modules/00-motivation/index.md
+  - "Module 1: Images, Video, NumPy, and Coordinates": modules/01-images-video-numpy/index.md
   - "Module 2: Camera Geometry and 2D Transforms": modules/02-camera-geometry/index.md
   - "Module 3: Measuring Visual Motion": modules/03-measuring-visual-motion/index.md
   - "Module 4: Robust Camera-Motion Estimation": modules/04-robust-estimation/index.md
