@@ -9,13 +9,13 @@ OUTPUT = Path("docs/modules/03-measuring-visual-motion/images/lucas-kanade-basic
 
 
 def make_frames() -> tuple[np.ndarray, np.ndarray]:
-    """Create a textured frame and a second frame shifted by eight pixels."""
+    """Create a textured frame and a second frame shifted by eighteen pixels."""
     first = np.zeros((300, 460), dtype=np.uint8)
     for x in range(40, 430, 70):
         for y in range(35, 270, 70):
             cv2.rectangle(first, (x, y), (x + 28, y + 28), 220, 2)
             cv2.circle(first, (x + 14, y + 14), 5, 255, -1)
-    second = cv2.warpAffine(first, np.float32([[1, 0, 8], [0, 1, 4]]), (460, 300))
+    second = cv2.warpAffine(first, np.float32([[1, 0, 18], [0, 1, 10]]), (460, 300))
     return first, second
 
 
@@ -56,9 +56,14 @@ def main() -> None:
             continue
         start_xy = tuple(np.round(start.ravel()).astype(int))
         end_xy = tuple(np.round(end.ravel()).astype(int))
-        cv2.arrowedLine(report, start_xy, end_xy, (0, 140, 240), 2, tipLength=0.25)
         cv2.circle(report, start_xy, 4, (220, 80, 30), -1)
         cv2.circle(report, end_xy, 4, (40, 210, 70), -1)
+        direction = np.asarray(end_xy, dtype=float) - np.asarray(start_xy, dtype=float)
+        length = np.linalg.norm(direction)
+        unit = direction / length if length else np.zeros(2)
+        arrow_start = tuple(np.round(np.asarray(start_xy) + unit * 5).astype(int))
+        arrow_end = tuple(np.round(np.asarray(end_xy) - unit * 5).astype(int))
+        cv2.arrowedLine(report, arrow_start, arrow_end, (0, 140, 240), 3, tipLength=0.45)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(OUTPUT), report)
