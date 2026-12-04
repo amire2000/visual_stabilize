@@ -23,6 +23,10 @@ same components for a live OpenCV stream.
   forward and then back to its starting frame.
 - **ORB** is a binary feature detector and descriptor used to match points when
   local tracking needs recovery or reference registration.
+- **Inliers** agree with one candidate camera-motion model within a pixel
+  threshold. **Outliers** do not agree because of bad matches, moving objects,
+  or scene changes. **RANSAC** repeatedly tests small random samples and keeps
+  the model with the strongest consensus set.
 - A **transform** maps points between coordinate systems. The course progresses
   through translation, rigid, similarity, affine, and projective models.
 - A **homography** is a projective transform suitable for a planar scene or a

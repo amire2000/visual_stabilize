@@ -10,3 +10,7 @@ example implementation work.
 ## Integration
 
 - [GitHub Pages publishing](integration/github-pages-publishing.md)
+
+## Navigation
+
+- [Robust camera-motion estimation](navigation/robust-estimation.md)

@@ -37,7 +37,7 @@ Lesson pages will be linked here as they are implemented.
 
 ---
 
-## 4. Robust Camera-Motion Estimation
+## [4. Robust Camera-Motion Estimation](modules/04-robust-estimation/index.md)
 
 - Explain why moving objects and incorrect matches are outliers.
 - Use RANSAC to estimate translation, partial affine motion, and homography.
