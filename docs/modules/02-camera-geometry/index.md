@@ -67,6 +67,12 @@ all rays pass through one camera center and meet an image plane.
 
 ![Side view of pinhole projection showing that a farther object has a smaller image](images/pinhole-projection.svg)
 
+The image-plane marks are easiest to compare up close. Magenta is the near
+object projection; dashed orange is the far object projection. Both objects
+have the same world height.
+
+![Zoomed comparison of the near and far object projections on the image plane](images/image-plane-zoom.svg)
+
 Depth is the key. Equal world motion does not always produce equal pixel motion:
 a nearby roof edge can sweep across more pixels than distant terrain.
 

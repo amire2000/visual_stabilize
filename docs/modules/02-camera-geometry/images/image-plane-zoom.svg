@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-labelledby="title desc">
+  <title id="title">Zoomed view of near and far object projections on the image plane</title>
+  <desc id="desc">The same object height makes a taller magenta projection for the near object and a shorter orange dashed projection for the far object.</desc>
+  <rect width="860" height="360" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui" fill="#0f172a">
+    <text x="430" y="38" text-anchor="middle" font-size="22" font-weight="700">Zoom: projected height on the image plane</text>
+    <rect x="80" y="75" width="700" height="220" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M180 95V275" stroke="#111827" stroke-width="8"/>
+    <text x="180" y="320" text-anchor="middle" font-size="17" font-weight="700">image plane</text>
+    <path d="M180 150V250" stroke="#c026d3" stroke-width="14"/>
+    <path d="M180 195V225" stroke="#ea580c" stroke-width="10" stroke-dasharray="7 5"/>
+    <path d="M198 150H330M198 250H330" stroke="#c026d3" stroke-width="2"/>
+    <path d="M198 195H330M198 225H330" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M340 150V250" stroke="#c026d3" stroke-width="3"/>
+    <path d="M340 195V225" stroke="#ea580c" stroke-width="3" stroke-dasharray="5 4"/>
+    <path d="M330 150l-7 12h14zM330 250l-7-12h14z" fill="#c026d3"/>
+    <path d="M330 195l-6 9h12zM330 225l-6-9h12z" fill="#ea580c"/>
+    <text x="385" y="174" fill="#86198f" font-size="18" font-weight="700">Near object projection</text>
+    <text x="385" y="218" fill="#9a3412" font-size="18" font-weight="700">Far object projection</text>
+    <text x="385" y="258" fill="#334155" font-size="16">Same world height; the nearer object spans more pixels.</text>
+    <rect x="596" y="92" width="160" height="66" rx="10" fill="#fdf4ff" stroke="#c026d3" stroke-width="2"/>
+    <text x="676" y="120" text-anchor="middle" fill="#86198f" font-size="15" font-weight="700">Near: larger</text>
+    <text x="676" y="142" text-anchor="middle" fill="#334155" font-size="14">solid magenta</text>
+    <rect x="596" y="174" width="160" height="66" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="676" y="202" text-anchor="middle" fill="#9a3412" font-size="15" font-weight="700">Far: smaller</text>
+    <text x="676" y="224" text-anchor="middle" fill="#334155" font-size="14">dashed orange</text>
+  </g>
+</svg>
