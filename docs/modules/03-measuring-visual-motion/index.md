@@ -75,6 +75,26 @@ Feature detection finds promising points; it does not prove they are static or
 correct. Tracking checks their movement, and robust estimation later rejects
 inconsistent measurements.
 
+### Real scenes that expose these limits
+
+These photographs make the failure modes concrete. Look for the visual signal
+that a detector or tracker would have to use:
+
+| Low texture and repeated structure | Blur and large aerial context |
+| --- | --- |
+| ![Aerial road crossing taiga, with long low-texture regions](images/aerial-road.jpg)<br>*Long stretches of road and forest can contain few stable, distinctive corners.* | ![Long-exposure motion blur](images/motion-blur.jpg)<br>*Blur spreads edges, so the best corner location becomes uncertain.* |
+| ![Repeated roof tiles](images/roof-tiles.jpg)<br>*Repeated tiles produce many similar patches, making matches ambiguous.* | ![Aerial photograph of Trondheim](images/aerial-trondheim.png)<br>*Large scenes combine roads, roofs, vegetation, and water with different texture and motion behavior.* |
+
+The fourth image is a useful reminder that a drone frame can contain several
+regions at once. A tracker may find strong points on roofs or water, but those
+points can disagree with the static terrain model. Module 4 uses robust
+estimation to reduce the influence of such outliers.
+
+Image sources: [Aerial road, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Aerial_view_of_a_road_crossing_the_ta%C3%AFga.jpg),
+[Motion blur, CC0](https://commons.wikimedia.org/wiki/File:Motion_blur_(source_1).jpg),
+[Roof tiles, CC0](https://commons.wikimedia.org/wiki/File:Roof_tiles.jpg), and
+[Aerial Trondheim, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Trondheim.png).
+
 <div class="quiz" data-answer="corner" data-explanation="A corner has intensity structure in two directions, so small shifts change the patch clearly and make its position easier to localize.">
   <p><strong>Checkpoint:</strong> Why is a corner generally easier to track than a point on a blank wall?</p>
   <label class="quiz-option"><input type="radio" name="motion-corner" value="corner"> Its image patch changes detectably when shifted in either direction.</label>
